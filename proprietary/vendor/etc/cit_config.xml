@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<parameter>
+  <item name="Config">
+    <!--value = 0x80000 + 7001-->
+    <param key="QCRIL_OEM_HOOK_REQID" value="531290"/>
+    <param key="ConnectorType" value="Type-C"/>
+    <param key="nodelcdname" value="/sys/class/mi_display/disp-DSI-0/panel_info"/>
+    <param key="SupportSarType" value="33171015"/>
+  </item>
+  <item name="LightSensor">
+    <param key="SCREENBRIGHTNESSSETTINGSMAXIMUM" value="4095"/>
+  </item>
+  <item name="citBase">
+    <param key="isShowGyroSensorCal" value="false"/>
+    <param key="isShowCamCal" value="false"/>
+    <param key="isShowCitResultName" value="true"/>
+    <param key="isShowSarToolItem" value="true"/>
+    <param key="isSupportSarNVTool" value="true"/>
+  </item>
+  <item name="Camera">
+    <param key="isSupportQvga" value="true"/>
+  </item>
+  <item name="OTG">
+    <param key="OtgVendorFile" value="/sys/bus/usb/devices/1-1/idVendor"/>
+    <param key="OtgVersionFile" value="/sys/bus/usb/devices/1-1/version"/>
+    <param key="OtgProductFile" value="/sys/bus/usb/devices/1-1/idProduct"/>
+    <param key="TypecOrientation" value="sys/class/lc_charger/typec_cc_orientation"/>
+  </item>
+  <item name="Charge">
+    <param key="SupportCurrent" value="true"/>
+    <param key="isSupportIsns" value="false"/>
+    <param key="TypecOrientation" value="sys/class/lc_charger/typec_cc_orientation"/>
+    <param key="ChargeType" value="sys/class/lc_charger/real_type"/>
+    <param key="getChargeStatu" value="sys/class/power_supply/usb/online"/>
+    <param key="POWER_LEVEL_FQC_MIN" value="0"/>
+    <param key="POWER_LEVEL_FQC_MAX" value="80"/>
+    <param key="ISSpportbattery" value="true"/>
+    <param key="IBAT_MIN" value="700000"/>
+    <param key="IBAT_MAX" value="5500000"/>
+    <param key="SupportPDPPS" value="true"/>
+    <param key="SupportPDChargeType" value="USB_PPS"/>
+  </item>
+  <item name="LED">
+    <param key="hasBacklight" value="true"/>
+    <param key="hasWhiteLED" value="false"/>
+    <param key="hasRedLED" value="false"/>
+    <param key="hasGreenLED" value="false"/>
+    <param key="hasBlueLED" value="false"/>
+    <param key="hasBackTorch" value="true"/>
+    <param key="hasBackTorch2" value="false"/>
+    <param key="hasFrontTorch1" value="false"/>
+    <param key="hasBackTorch1_2" value="false"/>
+    <param key="hasKeyLED" value="false"/>
+  </item>
+  <item name="SoftVersion">
+    <param key="isMatchBoard_Tp" value="false"/>
+    <param key="isLockDownPath" value="proc/tp_lockdown_info"/>
+    <param key="chargeManufactureNode" value="sys/class/lc_charger/sw_manufacturer"/>
+    <param key="Batterypath"  value="/sys/class/lc_charger/batt_manufacturer"/>
+    <param key="getKeybox" value="true"/>
+  </item>
+  <item name="SarsensorDiff">
+    <param key="max_low" value="9600"/>
+    <param key="max_high" value="22400"/>
+    <param key="C1_max_low" value="12600"/>
+    <param key="C1_max_high" value="29400"/>
+    <param key="main_basecup_min" value="146"/>
+    <param key="main_basecup_max" value="196"/>
+    <param key="sub_basecup_min" value="73"/>
+    <param key="sub_basecup_max" value="105"/>
+    <param key="base_basecup_min" value="110"/>
+    <param key="base_basecup_max" value="160"/>
+    <param key="max_low_erp" value="9180"/>
+    <param key="max_high_erp" value="21420"/>
+    <param key="C1_max_low_erp" value="14230"/>
+    <param key="C1_max_high_erp" value="33200"/>
+    <param key="main_basecup_min_erp" value="142"/>
+    <param key="main_basecup_max_erp" value="192"/>
+    <param key="sub_basecup_min_erp" value="73"/>
+    <param key="sub_basecup_max_erp" value="105"/>
+    <param key="base_basecup_min_erp" value="106"/>
+    <param key="base_basecup_max_erp" value="156"/>
+    <param key="main_near_status_value_comparation" value="2888"/>
+    <param key="main_far_status_value_comparation" value="2310"/>
+    <param key="sub_near_status_value_comparation" value="2520"/>
+    <param key="sub_far_status_value_comparation" value="2016"/>
+    <param key="main_near_status_value_comparation_erp" value="3675"/>
+    <param key="main_far_status_value_comparation_erp" value="2940"/>
+    <param key="sub_near_status_value_comparation_erp" value="2888"/>
+    <param key="sub_far_status_value_comparation_erp" value="2310"/>
+    <param key="loop_mode_value" value="7"/>
+    <param key ="get_diff_value" value="3"/>
+    <param key ="base_cup_value" value="4"/>
+    <param key ="do_calibration_value" value="5"/>
+    <param key ="SarERPBoardID" value="1.10.1,1.11.1,1.12.1,1.19.1,1.40.1,1.41.1,1.42.1,1.49.1"/>
+  </item>
+  <item name="CameraTest">
+    <param key="isSupportDumpRaw" value="false"/>
+  </item>
+  <item name="AutoTest">
+    <param key="camera_param" value="WIDE,FRONT,DEPTH"/>
+    <param key="unsupport_items" value="TEST_REARSUBCAMERA,TEST_BATCON,TEST_FRONTFLASH,TEST_LED,TEST_CAMERAHARDWARE,TEST_MODEMHARDWARE,TEST_ESIMCARD,TEST_AUX_MIC_TO_EARPIECE,TEST_BACKMIC_TO_EARPIECE,TEST_WIRELESS_CHARGER,TEST_LOUDSPEAKERPACALIBRATION,TEST_GYRO,TEST_RGBSENSOR,
+     TEST_TOPSPEAKER,TEST_CAMERACALFLAG,TEST_SSD,TEST_AUTOFOCUS,TEST_TOPMIC_TO_EARPIECE,DACA_CAMOTP,DIAG_STABILITY,TEST_UWB,TEST_LEDLIGHT"/>
+    <param key="suport_camera_fuseid" value="true"/>
+    <param key="camera_fuseid_list" value="w,f"/>
+    <param key="cameraFlashPath" value="sys/devices/platform/flashlights_ocp8132/torch_brightness"/>
+    <param key="mainname" value="WIDE"/> 
+    <param key="frontname" value="FRONT"/>
+    <param key="isSupport_takeapart" value="true"/>
+ </item>
+  <item name="Battery">
+    <param key="getBatteryId" value="sys/class/lc_charger/resistance_id"/>
+  </item>
+  <item name="SimtrayInsert">
+    <param key="SimtrayInsertFile" value="/sys/devices/platform/soc/soc:simtray/status"/>
+  </item>
+  <item name="Audio">
+    <param key="SuportSingleMic" value="true"/>
+  </item>
+    <item name="NFC">
+    <param key="NFCCommand" value="tdt -n /dev/tms_nfc -b -f --swp_test=uicc1"/>
+    <param key="NFCCommand2" value="pnscr -p sst"/>
+    <param key="nfcoffer1" value="dev/tms_nfc"/>
+    <param key="nfcoffer2" value="dev/nq-nci"/>
+    <param key="SupportBoardID" value="1.1,1.4"/>
+  </item>
+  <item name="SarNV">
+    <param key="p15a" value="Type0Set0"/>
+    <param key="p15ae" value="Type0Set1"/>
+    <param key="p15aer" value="Type0Set2"/>
+    <param key="p15al" value="Type0Set3"/>
+    <param key="p15apg" value="Type0Set4"/>
+    <param key="p15ape" value="Type0Set5"/>
+  </item>
+</parameter>

@@ -1,0 +1,10 @@
+service vendor.isee.tidaservice /vendor/bin/tidad_isee
+    interface aidl vendor.xiaomi.hardware.aidl.tidaservice.ITidaService/default
+    class hal
+    user system
+    group system
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start vendor.isee.tidaservice

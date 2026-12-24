@@ -1,0 +1,11 @@
+service fpexts_hal /vendor/bin/hw/vendor.silead.hardware.fingerprintext-service
+    class late_start
+    user system
+    group system input
+    oneshot
+    disabled
+    interface aidl vendor.xiaomi.hardware.fx.tunnel.IMiFxTunnel/default
+
+on property:vendor.silead.fp.ext.start=1
+    start fpexts_hal
+    setprop vendor.silead.fp.ext.start 0

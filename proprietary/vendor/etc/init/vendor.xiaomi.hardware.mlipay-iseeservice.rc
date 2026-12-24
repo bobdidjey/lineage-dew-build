@@ -1,0 +1,10 @@
+service vendor.isee.mlipay /vendor/bin/mlipayd_isee
+    class hal
+    user system
+    group system
+    disabled
+    oneshot
+    interface aidl vendor.xiaomi.hardware.mlipay.IMlipayService/default
+
+on property:sys.boot_completed=1
+    start vendor.isee.mlipay

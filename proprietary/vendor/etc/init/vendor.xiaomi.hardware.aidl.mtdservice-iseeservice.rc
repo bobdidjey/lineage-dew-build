@@ -1,0 +1,8 @@
+service vendor.isee.mtdservice /vendor/bin/mtd@isee 
+    class hal
+    group root system keystore drmrpc
+    disabled
+
+on property:sys.boot_completed=1
+    setprop ro.vendor.oem.serialno ${ro.boot.serialno}
+    start vendor.isee.mtdservice
