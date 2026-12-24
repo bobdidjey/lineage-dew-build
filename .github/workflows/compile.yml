@@ -27,7 +27,7 @@ jobs:
           remove-codeql: true
 
       - name: Show disk
-        run: df -h /
+        run: df -h / /mnt
 
       - name: Install deps
         run: |
@@ -57,7 +57,9 @@ jobs:
       - name: Init + sync (retries, shallow)
         run: |
           set -o pipefail
-          mkdir -p ~/android/lineage && cd ~/android/lineage
+          sudo mkdir -p /mnt/android/lineage
+          sudo chown -R "$USER":"$USER" /mnt/android
+          cd /mnt/android/lineage
           repo init -u https://github.com/LineageOS/android.git \
                     -b lineage-23.2 --git-lfs --depth=1
           mkdir -p .repo/local_manifests
@@ -75,7 +77,7 @@ jobs:
           repo sync -l -c -j4 || true
 
           echo "=== disk after sync ==="
-          df -h / ; du -sh .repo
+          df -h / /mnt ; du -sh .repo
 
       # If you still run out of disk, uncomment (breaks `repo` commands, not the build):
       # - name: Reclaim .repo objects
@@ -83,7 +85,7 @@ jobs:
 
       - name: Build
         run: |
-          cd ~/android/lineage
+          cd /mnt/android/lineage
 
           python3 - <<'PY'
           from pathlib import Path
@@ -147,7 +149,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-log
-          path: ~/android/lineage/build.log
+          path: /mnt/android/lineage/build.log
           retention-days: 3
 
       # Artifacts count against the 500 MB quota -> publish a Release instead.
@@ -155,5 +157,5 @@ jobs:
         if: success() && startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: ~/android/lineage/out/target/product/dew/lineage-*.zip
+          files: /mnt/android/lineage/out/target/product/dew/lineage-*.zip
           fail_on_unmatched_files: true
