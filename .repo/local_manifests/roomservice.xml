@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <project name="mt6768-devs/android_device_xiaomi_dew"
+           path="device/xiaomi/dew"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project name="mt6768-devs/android_device_xiaomi_dew-kernel"
+           path="device/xiaomi/dew-kernel"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project name="bobdidjey/lineage-dew-build"
+           path="vendor/xiaomi/dew"
+           remote="github"
+           revision="main" />
+
+  <project name="mt6768-devs/android_hardware_xiaomi"
+           path="hardware/xiaomi"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project name="mt6768-devs/android_hardware_mediatek"
+           path="hardware/mediatek"
+           remote="github"
+           revision="lineage-23.2" />
+
+  <project name="mt6768-devs/android_device_mediatek_sepolicy_vndr"
+           path="device/mediatek/sepolicy_vndr"
+           remote="github"
+           revision="lineage-23.2" />
+</manifest>
