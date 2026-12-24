@@ -61,8 +61,10 @@ jobs:
           repo init -u https://github.com/LineageOS/android.git \
                     -b lineage-23.2 --git-lfs --depth=1
           mkdir -p .repo/local_manifests
-          cp "$GITHUB_WORKSPACE/.repo/local_manifests/roomservice.xml" \
-             .repo/local_manifests/roomservice.xml
+          curl -fsSL \
+            -H "Authorization: Bearer ${{ github.token }}" \
+            https://raw.githubusercontent.com/bobdidjey/lineage-dew-build/main/.repo/local_manifests/roomservice.xml \
+            -o .repo/local_manifests/roomservice.xml
 
           for i in 1 2 3; do
             echo "=== sync attempt $i ==="
