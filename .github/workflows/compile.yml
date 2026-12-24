@@ -32,10 +32,8 @@ jobs:
       - name: Install deps
         run: |
           sudo rm -rf /var/lib/apt/lists/*
-          sudo apt-get -o Acquire::Languages=none  
-          update                 
+          sudo apt-get -o Acquire::Languages=none update
           df -h /
-          sudo apt-get update
           sudo apt-get install -y bc bison build-essential curl flex \
             g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick \
             lib32readline-dev lib32z1-dev libelf-dev liblz4-tool \
@@ -47,7 +45,7 @@ jobs:
         run: |
           git config --global user.name  "${{ github.actor }}"
           git config --global user.email "${{ github.actor }}@users.noreply.github.com"
-          git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "https://github.com/"
+          git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
           git lfs install
           mkdir -p ~/bin
           curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o ~/bin/repo
