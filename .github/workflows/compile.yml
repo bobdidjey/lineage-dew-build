@@ -84,9 +84,61 @@ jobs:
       - name: Build
         run: |
           cd ~/android/lineage
+
+          python3 - <<'PY'
+          from pathlib import Path
+
+          changes = [
+              ("external/skia/Android.bp",
+               '    host_supported: true,\n    sdk_version: "current",',
+               '    host_supported: true,\n    vendor_available: true,\n    sdk_version: "current",',
+               'name: "libskia_skcms"'),
+              ("external/google-highway/Android.bp",
+               '    host_supported: true,\n    sdk_version: "current",',
+               '    host_supported: true,\n    vendor_available: true,\n    sdk_version: "current",',
+               'name: "libhwy"'),
+              ("external/XMP-Toolkit-SDK/Android.bp",
+               '    host_supported: true,\n    sdk_version: "current",',
+               '    host_supported: true,\n    vendor_available: true,\n    sdk_version: "current",',
+               'name: "xmp_toolkit_sdk"'),
+              ("external/XMP-Toolkit-SDK/Android.bp",
+               '    host_supported: true,\n    sdk_version: "current",',
+               '    host_supported: true,\n    vendor_available: true,\n    sdk_version: "current",',
+               'name: "zuid_md5"'),
+          ]
+          for filename, old, new, anchor in changes:
+              path = Path(filename)
+              text = path.read_text()
+              if anchor:
+                  start = text.find('name: "' + anchor.split('"')[1] + '"')
+                  if start >= 0:
+                      segment_end = text.find("}", start)
+                      segment = text[start:segment_end]
+                      if old in segment:
+                          segment = segment.replace(old, new, 1)
+                          text = text[:start] + segment + text[segment_end:]
+              elif old in text:
+                  text = text.replace(old, new, 1)
+              path.write_text(text)
+          PY
+
+          mkdir -p device/xiaomi/dew-kernel/modules/vendor_dlkm \
+                   device/xiaomi/dew-kernel/modules/vendor_ramdisk
+          cp vendor/xiaomi/dew/proprietary/vendor_dlkm/lib/modules/*.ko \
+             device/xiaomi/dew-kernel/modules/vendor_dlkm/
+          cp vendor/xiaomi/dew/proprietary/vendor_dlkm/lib/modules/*.ko \
+             device/xiaomi/dew-kernel/modules/vendor_ramdisk/
+          cp vendor/xiaomi/dew/proprietary/vendor_dlkm/lib/modules/modules.load \
+             device/xiaomi/dew-kernel/modules/vendor_dlkm/modules.load
+          cp vendor/xiaomi/dew/proprietary/vendor_dlkm/lib/modules/modules.load \
+             device/xiaomi/dew-kernel/modules/vendor_ramdisk/modules.load
+          cp vendor/xiaomi/dew/proprietary/vendor_dlkm/lib/modules/modules.load \
+             device/xiaomi/dew-kernel/modules/vendor_ramdisk/modules.load.recovery
+
           source build/envsetup.sh
-          lunch lineage_dew-userdebug
-          export USE_CCACHE=0
+          lunch lineage_dew-trunk_staging-userdebug
+          export USE_CCACHE=1
+          ccache -M 30G
           mka bacon -j4 2>&1 | tee build.log
           echo "exit=${PIPESTATUS[0]}"
 
